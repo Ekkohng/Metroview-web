@@ -34,34 +34,51 @@ document.addEventListener('keydown', e => {
 });
 
 function updateSettings() {
-  for (const input of settings.querySelectorAll('input')) {
+  for (const input of settings.querySelectorAll('input[type=range]')) {
     view[input.id] = input.valueAsNumber;
-    settings.querySelector('[for="'+input.id+'"]').textContent = input.value + ' px';
+    const unit = input.id === 'slideDuration' ? ' ms' : ' px';
+    settings.querySelector('[for="'+input.id+'"]').textContent = input.value + unit;
   }
+  if (view.flipTiles !== $('#flipTiles').checked) view.flipTiles = $('#flipTiles').checked;
+  updateMarkup();
+}
+function updateMarkup() {
+  $('#colorButton i').style.background = view.colorScheme;
   $('code').textContent = `<script defer src="metroview.js"></script>
-<metro-view spacing="${view.spacing}" radius="${view.radius}" strip-width="${view.stripWidth}">
+<metro-color-picker for="hero"></metro-color-picker>
+<metro-view id="hero" color-scheme="${view.colorScheme}"
+  slide-duration="${view.slideDuration}" flip-tiles="${view.flipTiles}"
+  spacing="${view.spacing}" radius="${view.radius}" strip-width="${view.stripWidth}">
   <metro-item header="Moraine Lake">
     <img src="assets/moraine.jpg" alt="Moraine Lake"
          style="width:100%;height:100%;object-fit:cover">
   </metro-item>
   <metro-item header="Live tiles">
-    <!-- Add your tiles here -->
+    <metro-tile style="width:60%;height:40%">
+      <span>Banff</span>
+      <span slot="back">Alberta, Canada</span>
+    </metro-tile>
   </metro-item>
   <metro-item header="Gallery"></metro-item>
 </metro-view>`;
 }
 settings.oninput = updateSettings;
-settings.onreset = () => requestAnimationFrame(updateSettings);
+settings.onreset = () => {
+  view.removeAttribute('color-scheme');
+  requestAnimationFrame(updateSettings);
+};
+view.addEventListener('metro-color-change',updateMarkup);
 updateSettings();
-function positionSettings() {
-  if (!settings.matches(':popover-open')) return;
-  const anchor = $('#settingsButton').getBoundingClientRect();
-  settings.style.top = Math.max(8,Math.min(anchor.bottom+8,innerHeight-settings.offsetHeight-8))+'px';
-  settings.style.left = Math.max(8,anchor.right-settings.offsetWidth)+'px';
+function positionPanel() {
+  const panel = $('#demo :popover-open');
+  if (!panel) return;
+  const anchor = $(panel === settings ? '#settingsButton' : '#colorButton').getBoundingClientRect();
+  panel.style.top = Math.max(8,Math.min(anchor.bottom+8,innerHeight-panel.offsetHeight-8))+'px';
+  panel.style.left = Math.max(8,anchor.right-panel.offsetWidth)+'px';
 }
-settings.ontoggle = positionSettings;
-window.addEventListener('resize',positionSettings);
-window.addEventListener('scroll',positionSettings);
+$('#colors').ontoggle = settings.ontoggle = positionPanel;
+window.addEventListener('resize',positionPanel);
+window.addEventListener('scroll',positionPanel);
 $('#copy').onclick = async () => {
   const button = $('#copy');
   try {

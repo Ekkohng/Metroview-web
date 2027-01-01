@@ -44,6 +44,9 @@
       <div class="toolbar">
         <h2 class="label">Live demo</h2>
         <div class="actions">
+          <button id="colorButton" popovertarget="colors" title="Color scheme" aria-label="Color scheme">
+            <i aria-hidden="true"></i><span>Color</span>
+          </button>
           <button id="settingsButton" popovertarget="settings">
             <svg viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
             Settings
@@ -52,8 +55,11 @@
             <svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg>
           </button>
         </div>
+        <metro-color-picker id="colors" for="showcase" popover aria-label="Color scheme"></metro-color-picker>
         <form id="settings" popover aria-label="MetroView settings">
           <div class="row"><strong>Settings</strong><button type="button" popovertarget="settings" aria-label="Close settings">×</button></div>
+          <label>Slide duration <output for="slideDuration"></output><input id="slideDuration" type="range" min="0" max="3000" step="100" value="1200"></label>
+          <label class="toggle">Flip live tiles<input id="flipTiles" type="checkbox" role="switch" checked></label>
           <label>Spacing <output for="spacing"></output><input id="spacing" type="range" min="0" max="24" value="10"></label>
           <label>Corner radius <output for="radius"></output><input id="radius" type="range" min="0" max="32" value="6"></label>
           <label>Strip width <output for="stripWidth"></output><input id="stripWidth" type="range" min="36" max="96" value="64"></label>
@@ -61,7 +67,8 @@
         </form>
       </div>
 
-      <metro-view spacing="10" radius="6" strip-width="64" aria-label="Moraine Lake showcase">
+      <metro-view id="showcase" spacing="10" radius="6" strip-width="64" slide-duration="1200"
+                  flip-tiles="true" color-scheme="#0966db" aria-label="Moraine Lake showcase">
         <metro-item header="Moraine Lake">
           <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20 10 4l9 16H1Zm13-9 3-5 6 14h-4M6.5 10l2 2 2-2 2 2 1.3-1"/></svg>
           <div class="landscape"><img src="assets/moraine.jpg" fetchpriority="high" alt="Sunlit peaks and pines reflected in the blue water of Moraine Lake"></div>
@@ -70,15 +77,21 @@
         <metro-item header="Live tiles">
           <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 2.5h7.4v7.4H2.5zm11.6 0h7.4v7.4h-7.4zM2.5 14.1h7.4v7.4H2.5zm11.6 0h7.4v7.4h-7.4z"/></svg>
           <div class="tiles">
-            <div class="clock wide">
-              <time></time><span id="today"></span>
-              <small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Banff time</small>
-            </div>
+            <metro-tile class="wide">
+              <div class="clock">
+                <time></time><span id="today"></span>
+                <small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Banff time</small>
+              </div>
+              <button slot="back" class="photo" data-photo="0"><img src="assets/reflection.jpg" alt=""><small>Sunrise at Moraine Lake ↗</small></button>
+            </metro-tile>
             <button class="photo wide" data-photo="1"><img src="assets/sunlight.jpg" alt=""><small>Sunlight on the shore ↗</small></button>
-            <div class="altitude">
-              <svg viewBox="0 0 24 24"><path d="M1 20 10 4l9 16H1Zm13-9 3-5 6 14h-4M6.5 10l2 2 2-2 2 2 1.3-1"/></svg>
-              <strong>1,885 m</strong><small>Elevation</small>
-            </div>
+            <metro-tile>
+              <div class="altitude">
+                <svg viewBox="0 0 24 24"><path d="M1 20 10 4l9 16H1Zm13-9 3-5 6 14h-4M6.5 10l2 2 2-2 2 2 1.3-1"/></svg>
+                <strong>1,885 m</strong><small>Elevation</small>
+              </div>
+              <button slot="back" class="photo" data-photo="3"><img src="assets/pines.jpg" alt=""><small>Pines ↗</small></button>
+            </metro-tile>
             <button class="photo" data-photo="2"><img src="assets/canoe.jpg" alt=""><small>Canoes ↗</small></button>
             <button class="checklist wide" id="packing">
               <strong>Day pack</strong><span><b>0</b> of 5 <span class="packed">packed</span></span>
@@ -118,8 +131,12 @@
       </section>
       <section id="api">
         <h2 class="label">API</h2>
-        <p>Adjust the layout in Settings to update the example.</p>
+        <p>Choose a color or adjust Settings to update the example.</p>
         <dl>
+          <dt>slideDuration</dt><dd>Slide time in milliseconds</dd>
+          <dt>flipTiles</dt><dd>Enable or disable tile flips</dd>
+          <dt>colorScheme</dt><dd>Accent color in #RRGGBB format</dd>
+          <dt>picker.palette</dt><dd>Array of square swatch colors</dd>
           <dt>spacing</dt><dd>Gap between items in pixels</dd>
           <dt>radius</dt><dd>Corner radius in pixels</dd>
           <dt>stripWidth</dt><dd>Closed strip width in pixels</dd>

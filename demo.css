@@ -50,6 +50,13 @@ p { margin:0; color:var(--muted); line-height:1.68 }
 .actions { gap:9px }
 .actions button { height:34px; padding:0 12px; border:1px solid var(--border); border-radius:4px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500 }
 #expand { padding:0; width:34px; justify-content:center }
+#colorButton i { width:15px; height:15px; border-radius:2px; box-shadow:inset 0 0 0 1px #8884 }
+#colors { position:fixed; inset:auto; margin:0; padding:18px; width:min(298px,92vw); max-height:90dvh }
+@media(max-width:455px) {
+  #colorButton span { display:none }
+  #colorButton { padding:0; width:34px; justify-content:center }
+  .actions { gap:6px }
+}
 #demo:fullscreen,#demo.expanded { display:flex; flex-direction:column; padding:18px; width:100%; height:100dvh }
 #demo.expanded { position:fixed; inset:0; z-index:4 }
 body:has(#demo.expanded) { overflow:hidden }
@@ -60,6 +67,13 @@ body:has(#demo.expanded) { overflow:hidden }
 .row button[aria-label] { font-size:24px; width:32px; height:32px; line-height:1 }
 .row button:hover { opacity:.68 }
 #settings label { display:block; margin:20px 0; font-size:14px }
+#settings label.toggle { display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--border); padding-bottom:18px }
+#flipTiles { appearance:none; width:38px; height:21px; margin:0; border:1px solid var(--muted);
+  display:flex; align-items:center; padding:3px; border-radius:12px }
+#flipTiles:checked { background:var(--fg); border-color:var(--fg) }
+#flipTiles:before { content:""; width:13px; height:13px; border-radius:50%; background:var(--fg) }
+#flipTiles:checked:before { background:var(--bg); margin-left:auto }
 output { float:right; color:var(--muted); font:13px var(--mono) }
 input { accent-color:var(--fg); cursor:pointer }
 input[type=range] { display:block; width:100%; margin:10px 0 0 }
@@ -67,10 +81,10 @@ input[type=range] { display:block; width:100%; margin:10px 0 0 }
 .solid { padding:8px 16px; border-radius:3px }
 metro-view { --metro-height:clamp(420px,min(40vw,58vh),580px); --metro-mono:var(--mono); user-select:none }
 metro-view:not(:defined) { display:block; height:var(--metro-height); visibility:hidden }
-metro-item:first-child { --metro-color:#114f9e }
-metro-item:nth-child(2) { --metro-color:#0966db }
-metro-item:nth-child(3) { --metro-color:#0746b3 }
-metro-item:first-child::part(footer) { text-shadow:0 2px 22px #00152f60 }
+metro-item:first-child,metro-item:last-child {
+  --metro-color:color-mix(in srgb,var(--mv-accent) 82%,var(--mv-tint,black));
+}
+metro-item:first-child::part(footer) { color:white; text-shadow:0 2px 22px #00152f60 }
 .landscape { height:100%; position:relative }
 img { display:block; width:100%; height:100%; object-fit:cover }
 .landscape img { object-position:50% 14% }
@@ -85,18 +99,22 @@ kbd+kbd { margin-right:10px }
   display:grid; gap:8px; margin:var(--inset); height:calc(100% - 2 * var(--inset) - clamp(34px,6.6cqw,84px) - 18px);
   grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr));
 }
-.tiles > * { display:flex; align-items:flex-start; flex-direction:column; padding:clamp(12px,1.7cqw,22px); background:#0744a2; position:relative; overflow:hidden }
+.tiles :is(.clock,.altitude,button) { display:flex; align-items:flex-start; flex-direction:column;
+  padding:clamp(12px,1.7cqw,22px); background:color-mix(in srgb,var(--mv-accent) 44%,#071329);
+  color:white; position:relative; overflow:hidden }
+.tiles metro-tile > * { width:100%; height:100% }
 .tiles .wide { grid-column:span 2 }
 .tiles small { margin-top:auto; font-size:13px; display:flex; align-items:center; gap:7px }
 .clock time { font-size:clamp(22px,4.1cqw,56px); line-height:1.1; letter-spacing:-.065em; font-weight:350 }
 .clock span,.checklist span { font-size:14px; margin-top:4px }
 .tiles .photo img { position:absolute; inset:0 }
 .photo small { position:relative; z-index:1 }
-.tiles .altitude { background:#123359 }
+.tiles .altitude { background:color-mix(in srgb,var(--mv-accent) 26%,#0d1827) }
 .altitude svg { width:34px; height:34px; margin-bottom:7px }
 .tiles strong { font-size:clamp(20px,2.5cqw,36px); font-weight:430; line-height:1.1; letter-spacing:-.045em }
-.tiles .checklist { background:#e6f2ff; color:#0d316a }
-.checklist progress { width:95%; height:10px; margin:10px 0; accent-color:#145fbc }
+.tiles .checklist { background:color-mix(in srgb,var(--mv-accent) 13%,white);
+  color:color-mix(in srgb,var(--mv-accent) 32%,black) }
+.checklist progress { width:95%; height:10px; margin:10px 0; accent-color:currentColor }
 .gallery button,.tiles button { transition:filter .25s,transform .25s; overflow:hidden }
 .gallery button:hover,.tiles button:hover { filter:brightness(1.13); transform:scale(.98) }
 .gallery button:focus-visible,.tiles button:focus-visible { outline-offset:-4px }
@@ -127,7 +145,7 @@ footer { border-top:1px solid var(--border); padding:32px 0 44px; font-size:13px
   .gallery button:nth-child(n) { grid-area:auto }
   .tiles { grid-template-rows:repeat(3,minmax(0,1fr)) }
   .tiles .wide { grid-column:span 1 }
-  .tiles > * { padding:9px }
+  .tiles :is(.clock,.altitude,button) { padding:9px }
   .tiles .clock { grid-column:span 2 }
   .tiles small { font-size:11px }
   .tiles .clock span,.tiles .checklist span { font-size:12px }
@@ -136,7 +154,7 @@ footer { border-top:1px solid var(--border); padding:32px 0 44px; font-size:13px
 }
 @container panel (max-width:300px) {
   .gallery, .tiles { margin:10px; height:calc(100% - 176px) }
-  .tiles > * { padding:6px }
+  .tiles :is(.clock,.altitude,button) { padding:6px }
   .tiles strong { font-size:15px }
   .checklist .packed, .checklist small { display:none }
   .checklist:after { content:"↗"; margin-top:auto; align-self:end }
@@ -154,7 +172,7 @@ footer { border-top:1px solid var(--border); padding:32px 0 44px; font-size:13px
   header { margin:32px 0 25px }
   h1 { font-size:min(8vw,12vh) }
   metro-view { --metro-height:clamp(386px,calc(100vh - 327px),478px) }
-  .tiles > * { padding:13px }
+  .tiles :is(.clock,.altitude,button) { padding:13px }
   .tiles .altitude svg { width:25px; height:25px }
   .tiles .checklist progress { margin:4px 0 }
 }
