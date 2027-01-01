@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MetroView for the Web</title>
+  <meta name="description" content="Try the MetroView web component with a photo, live tiles and a gallery. Adjust the spacing, corners and strip width.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="demo.css">
+  <script src="metroview.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="#" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>MetroView.web</a>
+    <div class="links">
+      <a href="#demo">Demo</a><a href="#markup">Markup</a><a href="#api">API</a>
+      <a href="https://github.com/Ekkohng/Metroview-web">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="themes" role="group" aria-label="Color theme">
+      <button data-mode="light" title="Light" aria-label="Light theme">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button data-mode="dark" title="Dark" aria-label="Dark theme">
+        <svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg>
+      </button>
+      <button data-mode="system" title="System" aria-label="System theme">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4m-5 0h10"/></svg>
+      </button>
+    </div>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <div class="label">Web components</div>
+        <h1>MetroView</h1>
+      </div>
+      <div class="intro">
+        <p>A sliding hero for photos, live tiles and custom content. Swipe or select a strip to bring the next section into focus.</p>
+        <a href="#markup" class="source"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>View markup</a>
+      </div>
+    </header>
+    <section id="demo" aria-label="Interactive demo">
+      <div class="toolbar">
+        <h2 class="label">Live demo</h2>
+        <div class="actions">
+          <button id="settingsButton" popovertarget="settings">
+            <svg viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+            Settings
+          </button>
+          <button id="expand" title="Full screen" aria-label="Full screen">
+            <svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg>
+          </button>
+        </div>
+        <form id="settings" popover aria-label="MetroView settings">
+          <div class="row"><strong>Settings</strong><button type="button" popovertarget="settings" aria-label="Close settings">×</button></div>
+          <label>Spacing <output for="spacing"></output><input id="spacing" type="range" min="0" max="24" value="10"></label>
+          <label>Corner radius <output for="radius"></output><input id="radius" type="range" min="0" max="32" value="6"></label>
+          <label>Strip width <output for="stripWidth"></output><input id="stripWidth" type="range" min="36" max="96" value="64"></label>
+          <div class="row"><button type="reset">Reset defaults</button><button type="button" class="solid" popovertarget="settings">Done</button></div>
+        </form>
+      </div>
+
+      <metro-view spacing="10" radius="6" strip-width="64" aria-label="Moraine Lake showcase">
+        <metro-item header="Moraine Lake">
+          <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20 10 4l9 16H1Zm13-9 3-5 6 14h-4M6.5 10l2 2 2-2 2 2 1.3-1"/></svg>
+          <div class="landscape"><img src="assets/moraine.jpg" fetchpriority="high" alt="Sunlit peaks and pines reflected in the blue water of Moraine Lake"></div>
+          <span class="caption" slot="caption"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Alberta, Canada</span>
+        </metro-item>
+        <metro-item header="Live tiles">
+          <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 2.5h7.4v7.4H2.5zm11.6 0h7.4v7.4h-7.4zM2.5 14.1h7.4v7.4H2.5zm11.6 0h7.4v7.4h-7.4z"/></svg>
+          <div class="tiles">
+            <div class="clock wide">
+              <time></time><span id="today"></span>
+              <small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Banff time</small>
+            </div>
+            <button class="photo wide" data-photo="1"><img src="assets/sunlight.jpg" alt=""><small>Sunlight on the shore ↗</small></button>
+            <div class="altitude">
+              <svg viewBox="0 0 24 24"><path d="M1 20 10 4l9 16H1Zm13-9 3-5 6 14h-4M6.5 10l2 2 2-2 2 2 1.3-1"/></svg>
+              <strong>1,885 m</strong><small>Elevation</small>
+            </div>
+            <button class="photo" data-photo="2"><img src="assets/canoe.jpg" alt=""><small>Canoes ↗</small></button>
+            <button class="checklist wide" id="packing">
+              <strong>Day pack</strong><span><b>0</b> of 5 <span class="packed">packed</span></span>
+              <progress max="5" value="0"></progress><small>Open checklist →</small>
+            </button>
+          </div>
+        </metro-item>
+        <metro-item header="Gallery">
+          <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="1.5"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-6 3 3 4-5 6 6"/></svg>
+          <div class="gallery">
+            <button data-photo="0"><img src="assets/reflection.jpg" alt="Mountain reflections at sunrise"></button>
+            <button data-photo="1"><img src="assets/sunlight.jpg" alt="Sunlight on the shore"></button>
+            <button data-photo="2"><img src="assets/canoe.jpg" alt="Canoes on the lake"></button>
+            <button data-photo="3"><img src="assets/pines.jpg" alt="Turquoise water through the pines"></button>
+          </div>
+        </metro-item>
+      </metro-view>
+      <div class="hint"><span><kbd>←</kbd><kbd>→</kbd> Use arrow keys or swipe to navigate</span></div>
+      <dialog id="lightbox" aria-label="Photo viewer">
+        <img alt=""><div class="row"><span></span><button aria-label="Close photo">×</button></div>
+      </dialog>
+      <dialog id="check" aria-label="Day pack checklist">
+        <div class="row"><strong>Day pack</strong><button aria-label="Close checklist">×</button></div>
+        <label><input type="checkbox"> Water bottle</label>
+        <label><input type="checkbox"> Rain jacket</label>
+        <label><input type="checkbox"> Trail map</label>
+        <label><input type="checkbox"> Camera</label>
+        <label><input type="checkbox"> Snacks</label>
+      </dialog>
+    </section>
+
+    <div class="docs">
+      <section id="markup">
+        <h2 class="label">Markup</h2>
+        <p>Load <a href="metroview.js" download>metroview.js</a> once. Put any HTML inside a MetroItem.</p>
+        <div class="code"><button id="copy">Copy</button><pre><code></code></pre></div>
+      </section>
+      <section id="api">
+        <h2 class="label">API</h2>
+        <p>Adjust the layout in Settings to update the example.</p>
+        <dl>
+          <dt>spacing</dt><dd>Gap between items in pixels</dd>
+          <dt>radius</dt><dd>Corner radius in pixels</dd>
+          <dt>stripWidth</dt><dd>Closed strip width in pixels</dd>
+          <dt>selectedIndex</dt><dd>Active item, starting at zero</dd>
+          <dt>next() / previous()</dt><dd>Move one item and wrap around</dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>MetroView.web</a>
+    <a href="https://github.com/Ekkohng/Metroview-web#readme">Documentation ↗</a>
+  </footer>
+</body>
+</html>
